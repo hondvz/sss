@@ -1,0 +1,60 @@
+now();
+            if(now - user.lastDaily < 86400000) return alert("استنى 24 ساعة!");
+            const g = Math.floor(Math.random() * 500) + 1;
+            const j = Math.floor(Math.random() * 50) + 1;
+            user.gold += g; user.gems += j;
+            user.lastDaily = now;
+            save();
+            alert(`مبروك! ${g} ذهب و ${j} جواهر`);
+        }
+
+        function luckyWheel() {
+            const now = Date.now();
+            if(now - user.lastWheel < 86400000) return alert("استنى 24 ساعة!");
+            const amt = Math.random() > 0.5 ? Math.floor(Math.random() * 500) + 1 : Math.floor(Math.random() * 50) + 1;
+            const type = Math.random() > 0.5 ? "ذهب" : "جواهر";
+            if(type === "ذهب") user.gold += amt; else user.gems += amt;
+            user.lastWheel = now;
+            save();
+            alert(`كسبت ${amt} ${type}`);
+        }
+
+        function changeName() {
+            let cost = user.freeNameChange ? 0 : 100;
+            if(!user.freeNameChange && user.gems < 100) return alert("محتاج 100 جوهرة");
+            let newN = prompt("الاسم الجديد:");
+            if(newN) {
+                user.name = newN;
+                if(!user.freeNameChange) user.gems -= 100;
+                user.freeNameChange = false;
+                save();
+            }
+        }
+
+        function showPanel(id) { document.getElementById(id).classList.remove('hidden'); }
+        function hidePanels() { document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden')); }
+
+        function giveMoney(type) {
+            let val = prompt("الكمية:");
+            if(val) {
+                if(type === 'gold') user.gold += parseInt(val);
+                else user.gems += parseInt(val);
+                save();
+            }
+        }
+
+        function clearChat() { document.getElementById('chat-box').innerHTML = ""; hidePanels(); }
+
+        function adminAction(a) {
+            let t = prompt("اسم اللاعب:");
+            if(t) alert(`تم تنفيذ ${a} على ${t}`);
+            hidePanels();
+        }
+
+        // تشغيل تلقائي لو فيه بيانات محفوظة
+        if(user.name) {
+            document.getElementById('nickname').value = user.name;
+        }
+    </script>
+</body>
+</html>
